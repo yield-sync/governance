@@ -8,7 +8,7 @@ import "@nomiclabs/hardhat-solhint";
 import "hardhat-contract-sizer";
 
 
-const accounts: string[] = [`0x${process.env.PRIVATE_KEY}`];
+const accounts: string[] = process.env.PRIVATE_KEY ? [`0x${process.env.PRIVATE_KEY}`] : [];
 const oneGwei: number = 1000000000;
 
 export default {
