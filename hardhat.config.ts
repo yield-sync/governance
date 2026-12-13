@@ -80,12 +80,13 @@ export default {
 	paths: {
 		sources: "./contracts",
 	},
-	solidity: "0.8.19",
-
-	settings: {
-		optimizer: {
-			enabled: true,
-			runs: 500,
+	solidity: {
+		version: "0.8.19",
+		settings: {
+			optimizer: {
+				enabled: true,
+				runs: 500,
+			},
 		},
-	}
+	},
 } as HardhatUserConfig;
