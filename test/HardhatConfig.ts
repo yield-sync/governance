@@ -1,5 +1,6 @@
 import { expect } from "chai";
 import { config } from "hardhat";
+import { HttpNetworkConfig } from "hardhat/types";
 
 
 describe("hardhat.config.ts", async () => {
@@ -15,6 +16,22 @@ describe("hardhat.config.ts", async () => {
 			"Should compile with the optimizer enabled at 500 runs..",
 			async () => {
 				expect(config.solidity.compilers[0].settings.optimizer).to.deep.include({ enabled: true, runs: 500 });
+			}
+		);
+	});
+
+
+	describe("networks", async () => {
+		it(
+			"Should not hand out a broken account when PRIVATE_KEY isn't set..",
+			async () => {
+				const sepolia = config.networks.sepolia as HttpNetworkConfig;
+
+				if (process.env.PRIVATE_KEY) {
+					expect(sepolia.accounts).to.be.deep.equal([`0x${process.env.PRIVATE_KEY}`]);
+				} else {
+					expect(sepolia.accounts).to.be.deep.equal([]);
+				}
 			}
 		);
 	});

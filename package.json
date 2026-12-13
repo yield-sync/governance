@@ -1,6 +1,6 @@
 {
 	"name": "@yield-sync/governance",
-	"version": "0.0.44",
+	"version": "0.0.45",
 	"description": "Refer to README.md",
 	"main": "",
 	"scripts": {
@@ -18,12 +18,14 @@
 		"@nomicfoundation/hardhat-chai-matchers": "^1.0.5",
 		"@nomicfoundation/hardhat-toolbox": "^2.0.1",
 		"@nomicfoundation/hardhat-verify": "^2.0.10",
+		"@nomiclabs/hardhat-ethers": "^2.2.3",
 		"@nomiclabs/hardhat-solhint": "^3.0.0",
 		"@openzeppelin/contracts": "^4.9.3",
 		"@openzeppelin/contracts-upgradeable": "^4.9.3",
 		"dotenv": "^16.0.1",
 		"ethers": "^5.7.2",
 		"hardhat": "^2.22.4",
+		"hardhat-contract-sizer": "^2.10.1",
 		"ts-node": "^10.9.2",
 		"typescript": "^5.4.5"
 	}
