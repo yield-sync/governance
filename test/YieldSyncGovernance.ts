@@ -9,7 +9,9 @@ describe("YieldSyncGovernance.sol", async () => {
 	before("[before] Set up contracts..", async () => {
 		const YieldSyncGovernance: ContractFactory = await ethers.getContractFactory("YieldSyncGovernance");
 
-		yieldSyncGovernance = await (await YieldSyncGovernance.deploy()).deployed();
+		const [, , PAY_TO] = await ethers.getSigners();
+
+		yieldSyncGovernance = await (await YieldSyncGovernance.deploy(PAY_TO.address)).deployed();
 	});
 
 	describe("Initial values", async () => {
@@ -23,11 +25,23 @@ describe("YieldSyncGovernance.sol", async () => {
 		);
 
 		it(
-			"Should set payTo to msg.sender so fees aren't sent to the zero address..",
+			"Should set payTo to the address passed to the constructor, not msg.sender..",
 			async () => {
-				const [owner] = await ethers.getSigners();
+				const [owner, , PAY_TO] = await ethers.getSigners();
 
-				expect(await yieldSyncGovernance.payTo()).to.be.equal(owner.address);
+				expect(await yieldSyncGovernance.payTo()).to.be.equal(PAY_TO.address);
+				expect(await yieldSyncGovernance.payTo()).to.not.be.equal(owner.address);
+			}
+		);
+
+		it(
+			"Should revert with InvalidParameter when deployed with payTo as the zero address..",
+			async () => {
+				const YieldSyncGovernance: ContractFactory = await ethers.getContractFactory("YieldSyncGovernance");
+
+				await expect(
+					YieldSyncGovernance.deploy(ethers.constants.AddressZero)
+				).to.be.revertedWithCustomError(yieldSyncGovernance, "InvalidParameter");
 			}
 		);
 	});

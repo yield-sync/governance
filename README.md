@@ -16,6 +16,7 @@ npx hardhat run scripts/deploy.js
 
 ```shell
 PRIVATE_KEY=
+PAY_TO=
 INFURA_API_KEY=
 ETHERSCAN_API_KEY=
 OPTIMISTIC_ETHERSCAN_API_KEY=
