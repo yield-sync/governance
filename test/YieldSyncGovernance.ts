@@ -129,6 +129,20 @@ describe("YieldSyncGovernance.sol", async () => {
 		);
 
 		it(
+			"[auth] Should revert with OpenZeppelin v5's AccessControlUnauthorizedAccount error..",
+			async () => {
+				const [, ADDR_1] = await ethers.getSigners();
+
+				await expect(
+					yieldSyncGovernance.connect(ADDR_1).payToUpdate(ADDR_1.address)
+				).to.be.revertedWithCustomError(yieldSyncGovernance, "AccessControlUnauthorizedAccount").withArgs(
+					ADDR_1.address,
+					ethers.constants.HashZero
+				);
+			}
+		);
+
+		it(
 			"Should allow payTo to be changed..",
 			async () => {
 				const [, ADDR_1] = await ethers.getSigners();
