@@ -11,6 +11,9 @@ contract YieldSyncGovernance is
 	AccessControlEnumerable,
 	IGovernance
 {
+	error InvalidParameter();
+
+
 	/// @inheritdoc IGovernance
 	address public override payTo;
 
@@ -28,7 +31,10 @@ contract YieldSyncGovernance is
 		override
 		onlyRole(DEFAULT_ADMIN_ROLE)
 	{
-		require(_payTo != address(0), "!(_payTo != address(0))");
+		if (_payTo == address(0))
+		{
+			revert InvalidParameter();
+		}
 
 		payTo = _payTo;
 	}

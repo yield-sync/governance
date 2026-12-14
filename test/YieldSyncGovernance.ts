@@ -152,6 +152,15 @@ describe("YieldSyncGovernance.sol", async () => {
 		);
 
 		it(
+			"Should revert with InvalidParameter when setting payTo to the zero address..",
+			async () => {
+				await expect(
+					yieldSyncGovernance.payToUpdate(ethers.constants.AddressZero)
+				).to.be.revertedWithCustomError(yieldSyncGovernance, "InvalidParameter");
+			}
+		);
+
+		it(
 			"Should allow payTo to be changed..",
 			async () => {
 				const [, ADDR_1] = await ethers.getSigners();
