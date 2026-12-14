@@ -21,6 +21,15 @@ describe("YieldSyncGovernance.sol", async () => {
 				expect(await yieldSyncGovernance.hasRole(ethers.constants.HashZero, owner.address)).to.be.true;
 			}
 		);
+
+		it(
+			"Should set payTo to msg.sender so fees aren't sent to the zero address..",
+			async () => {
+				const [owner] = await ethers.getSigners();
+
+				expect(await yieldSyncGovernance.payTo()).to.be.equal(owner.address);
+			}
+		);
 	});
 
 
@@ -139,6 +148,15 @@ describe("YieldSyncGovernance.sol", async () => {
 					ADDR_1.address,
 					ethers.constants.HashZero
 				);
+			}
+		);
+
+		it(
+			"Should revert with InvalidParameter when setting payTo to the zero address..",
+			async () => {
+				await expect(
+					yieldSyncGovernance.payToUpdate(ethers.constants.AddressZero)
+				).to.be.revertedWithCustomError(yieldSyncGovernance, "InvalidParameter");
 			}
 		);
 
