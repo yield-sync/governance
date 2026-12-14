@@ -21,6 +21,15 @@ describe("YieldSyncGovernance.sol", async () => {
 				expect(await yieldSyncGovernance.hasRole(ethers.constants.HashZero, owner.address)).to.be.true;
 			}
 		);
+
+		it(
+			"Should set payTo to msg.sender so fees aren't sent to the zero address..",
+			async () => {
+				const [owner] = await ethers.getSigners();
+
+				expect(await yieldSyncGovernance.payTo()).to.be.equal(owner.address);
+			}
+		);
 	});
 
 

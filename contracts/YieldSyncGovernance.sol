@@ -18,6 +18,8 @@ contract YieldSyncGovernance is
 	constructor ()
 	{
 		_grantRole(DEFAULT_ADMIN_ROLE, _msgSender());
+
+		payTo = _msgSender();
 	}
 
 	/// @inheritdoc IGovernance
