@@ -18,11 +18,16 @@ contract YieldSyncGovernance is
 	address public override payTo;
 
 
-	constructor ()
+	constructor (address _payTo)
 	{
+		if (_payTo == address(0))
+		{
+			revert InvalidParameter();
+		}
+
 		_grantRole(DEFAULT_ADMIN_ROLE, _msgSender());
 
-		payTo = _msgSender();
+		payTo = _payTo;
 	}
 
 	/// @inheritdoc IGovernance

@@ -13,6 +13,13 @@ const delay = (ms: number) => new Promise(res => setTimeout(res, ms));
 
 async function main()
 {
+	const PAY_TO: string | undefined = process.env.PAY_TO;
+
+	if (!PAY_TO)
+	{
+		throw new Error("Set PAY_TO in .env to the address that should receive fees");
+	}
+
 	const YieldSyncGovernance: ContractFactory = await ethers.getContractFactory('YieldSyncGovernance');
 
 	const [DEPLOYER] = await ethers.getSigners();
@@ -35,7 +42,7 @@ async function main()
 	console.log(notice_balance);
 
 
-	const yieldSyncGovernance: Contract = await (await YieldSyncGovernance.deploy()).deployed();
+	const yieldSyncGovernance: Contract = await (await YieldSyncGovernance.deploy(PAY_TO)).deployed();
 
 	writeFileSync(filePath, `yieldSyncGovernance: ${yieldSyncGovernance.address}\n`, { flag: "a" });
 
@@ -51,7 +58,7 @@ async function main()
 		{
 			contract: "contracts/YieldSyncGovernance.sol:YieldSyncGovernance",
 			address: yieldSyncGovernance.address,
-			constructorArguments: [],
+			constructorArguments: [PAY_TO],
 		}
 	);
 
