@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.18;
+pragma solidity ^0.8.24;
 
 
-import { AccessControlEnumerable } from "@openzeppelin/contracts/access/AccessControlEnumerable.sol";
+import { AccessControlEnumerable } from "@openzeppelin/contracts/access/extensions/AccessControlEnumerable.sol";
 
 import { IGovernance } from "./interface/IGovernance.sol";
 
@@ -17,7 +17,7 @@ contract YieldSyncGovernance is
 
 	constructor ()
 	{
-		_setupRole(DEFAULT_ADMIN_ROLE, _msgSender());
+		_grantRole(DEFAULT_ADMIN_ROLE, _msgSender());
 	}
 
 	/// @inheritdoc IGovernance

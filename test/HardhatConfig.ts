@@ -6,9 +6,16 @@ import { HttpNetworkConfig } from "hardhat/types";
 describe("hardhat.config.ts", async () => {
 	describe("solidity", async () => {
 		it(
-			"Should compile with 0.8.19..",
+			"Should compile with 0.8.24..",
 			async () => {
-				expect(config.solidity.compilers[0].version).to.be.equal("0.8.19");
+				expect(config.solidity.compilers[0].version).to.be.equal("0.8.24");
+			}
+		);
+
+		it(
+			"Should target cancun, which OpenZeppelin v5 needs for mcopy..",
+			async () => {
+				expect(config.solidity.compilers[0].settings.evmVersion).to.be.equal("cancun");
 			}
 		);
 
